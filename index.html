@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080d16" />
+  <meta name="description" content="WORLDVIEW — live global air traffic intelligence." />
+  <title>WORLDVIEW — Global Air Traffic</title>
+  <link rel="preconnect" href="https://basemaps.cartocdn.com" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WORLDVIEW home"><span class="brand-mark">W</span><span>WORLD<span class="brand-light">VIEW</span><small>GLOBAL AIR TRAFFIC INTELLIGENCE</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="connection-label">CONNECTING TO LIVE FEED</span><span class="top-divider"></span><span id="utc-clock">--:--:-- UTC</span></div>
+      <div class="top-actions"><button class="icon-button" id="refresh-button" title="Refresh aircraft" aria-label="Refresh aircraft">↻</button><button class="icon-button" id="theme-button" title="Toggle map style" aria-label="Toggle map style">◐</button><div class="avatar">WV</div></div>
+    </header>
+    <main class="workspace">
+      <aside class="left-rail">
+        <button class="rail-button active" title="Live map">⌖<span>LIVE</span></button>
+        <button class="rail-button" title="Aircraft list" id="list-focus">▤<span>LIST</span></button>
+        <div class="rail-spacer"></div><div class="rail-bottom">v0.1</div>
+      </aside>
+      <section class="map-stage" aria-label="Live aircraft map">
+        <div id="map"></div><div class="map-vignette"></div>
+        <div class="map-topline"><div class="location-chip"><span class="chip-icon">⌖</span><span id="map-location">WORLDWIDE VIEW</span></div><div class="map-controls"><button id="zoom-out" class="map-control">−</button><button id="zoom-in" class="map-control">+</button><button id="recenter" class="map-control" title="Return to world view">◎</button></div></div>
+        <div class="map-bottom-left"><div class="map-legend"><span><i class="legend-plane"></i> TRACKED AIRCRAFT</span><span><i class="legend-selected"></i> SELECTED</span></div><div class="map-credit">Map © OpenStreetMap contributors · © CARTO</div></div>
+        <div class="map-bottom-right"><span id="map-zoom-label">ZOOM 2.8</span><span class="scale-line"></span><span>250 NM SCAN RADIUS</span></div>
+        <div class="map-loading" id="map-loading"><span class="loader"></span><span>ACQUIRING AIRCRAFT SIGNALS</span></div>
+      </section>
+      <aside class="right-panel">
+        <div class="panel-heading"><div><div class="eyebrow">NETWORK OVERVIEW</div><h1>Air traffic</h1></div><span class="live-pill"><i></i> LIVE</span></div>
+        <div class="stat-grid"><div class="stat-card"><span class="stat-label">AIRCRAFT IN AREA</span><strong id="aircraft-count">—</strong><span class="stat-foot">Current scan radius</span></div><div class="stat-card"><span class="stat-label">LAST UPDATED</span><strong class="stat-time" id="last-updated">—</strong><span class="stat-foot">Feed timestamp</span></div></div>
+        <div class="search-wrap"><span class="search-icon">⌕</span><input id="aircraft-search" type="search" placeholder="Search callsign or ICAO…" autocomplete="off"/><kbd>/</kbd></div>
+        <div class="section-row"><span>DETECTED AIRCRAFT</span><span id="list-count">0 RESULTS</span></div>
+        <div class="aircraft-list" id="aircraft-list"><div class="empty-state"><span class="empty-icon">⌁</span><strong>Scanning airspace</strong><p>Aircraft detected in the selected region will appear here.</p></div></div>
+        <div class="detail-panel" id="detail-panel"><div class="detail-placeholder"><span class="detail-crosshair">⌖</span><strong>Select an aircraft</strong><p>Choose an aircraft on the map or from the list to inspect its live telemetry.</p></div></div>
+        <div class="panel-footer"><span class="source-indicator"><i></i> ADS-B NETWORK</span><span>DATA MAY BE INCOMPLETE</span></div>
+      </aside>
+    </main>
+    <footer class="statusbar"><span><i class="status-dot"></i> SYSTEM OPERATIONAL</span><span id="status-message">Waiting for first position update</span><span>DATA: ADSB.LOL · ODbL 1.0</span></footer>
+  </div>
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
